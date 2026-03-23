@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f4f4f4; overflow-x: hidden; }
+        .top-bar { background: linear-gradient(180deg, #5a0000 0%, #900000 100%); padding: 20px 20px 40px; color: white; border-bottom-left-radius: 35px; border-bottom-right-radius: 35px; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .profile-info { display: flex; align-items: center; }
+        .avatar { width: 45px; height: 45px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; border: 1px solid rgba(255,255,255,0.3); }
+        .amount { font-size: 36px; font-weight: bold; color: #ffcc00; margin-top: 10px; }
+
+        .main-content { padding: 15px; padding-bottom: 100px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 15px; }
+        .card { background: white; padding: 15px 5px; border-radius: 18px; text-align: center; font-size: 11px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; border: 1px solid transparent; transition: 0.2s; }
+        .card:active { transform: scale(0.95); background: #f0f0f0; }
+        
+        /* Fixed Icons for Wallets */
+        .icon-box { width: 50px; height: 50px; margin: 0 auto 8px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; }
+        .ep-bg { background: #1eb463; } /* EasyPaisa Green */
+        .sp-bg { background: #ff6e5e; } /* SadaPay Peach */
+        .np-bg { background: #00d7bb; } /* NayaPay Teal */
+        .jc-icon { color: #900000; font-size: 35px; margin-bottom: 8px; }
+
+        .promo-card { background: linear-gradient(90deg, #1a1a1a, #4a148c); color: white; padding: 20px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .footer { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; align-items: center; padding: 10px 0; border-top: 1px solid #eee; z-index: 1000; }
+        .nav-item { text-align: center; color: #555; font-size: 10px; font-weight: 600; flex: 1; text-decoration: none; }
+        .nav-item i { font-size: 18px; margin-bottom: 4px; color: #333; }
+        .qr-center { background: #900000; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 5px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin-top: -25px; }
+
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; padding: 20px; box-sizing: border-box; }
+        .input-group { margin-bottom: 20px; }
+        .input-box { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 12px; font-size: 16px; box-sizing: border-box; }
+        .error-msg { color: #d32f2f; font-size: 12px; margin-top: 5px; display: none; }
+        .btn-red { background: #900000; color: white; width: 100%; padding: 15px; border: none; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        
+        #loader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 4000; flex-direction: column; justify-content: center; align-items: center; }
+        #prank-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 5000; color: white; text-align: center; justify-content: center; flex-direction: column; align-items: center; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="header-top"><i class="fas fa-cog"></i> <span>Ahsan</span></div>
+        <div class="profile-info">
+            <div class="avatar">A</div>
+            <div><b>Ahsan</b><br><small style="opacity:0.7">Loyalty Points ></small></div>
+        </div>
+        <div class="amount"><small style="font-size:18px">Rs.</small> 500,000<small style="font-size:18px">.00</small></div>
+    </div>
+
+    <div class="main-content">
+        <div class="grid">
+            <div class="card" onclick="openScreen('wallet-selection')">
+                <i class="fas fa-paper-plane jc-icon"></i>
+                <div>Money Transfer</div>
+            </div>
+            <div class="card"><i class="fas fa-file-invoice jc-icon" style="color:#007bff"></i><div>Bill Payment</div></div>
+            <div class="card"><i class="fas fa-mobile-alt jc-icon" style="color:#28a745"></i><div>Load & Pack</div></div>
+        </div>
+
+        <div class="promo-card">
+            <div><h3>Mastercard Debit</h3><p>Use it at any ATM or Shop in Pakistan</p></div>
+            <i class="fab fa-cc-mastercard" style="font-size:35px; color:#ff9800;"></i>
+        </div>
+
+        <div class="grid">
+            <div class="card"><i class="fas fa-university jc-icon" style="color:#6f42c1"></i><div>Banking</div></div>
+            <div class="card"><i class="fas fa-shopping-bag jc-icon" style="color:#e83e8c"></i><div>Marketplace</div></div>
+            <div class="card"><i class="fas fa-star jc-icon" style="color:#fd7e14"></i><div>Govt. Pay</div></div>
+            <div class="card"><i class="fas fa-bus jc-icon" style="color:#20c997"></i><div>Travel</div></div>
+            <div class="card"><i class="fas fa-headset jc-icon" style="color:#17a2b8"></i><div>Support</div></div>
+            <div class="card"><i class="fas fa-th-large jc-icon" style="color:#6c757d"></i><div>More</div></div>
+        </div>
+    </div>
+
+    <div id="wallet-selection" class="overlay">
+        <h2 style="color:#900000; margin-bottom:30px;"><i class="fas fa-arrow-left" onclick="closeScreen('wallet-selection')"></i> Select Wallet</h2>
+        <div class="grid">
+            <div class="card" onclick="openScreen('input-screen')">
+                <div class="icon-box ep-bg"><i class="fas fa-wallet"></i></div>
+                <div>EasyPaisa</div>
+            </div>
+            <div class="card" onclick="openScreen('input-screen')">
+                <div class="icon-box sp-bg"><i class="fas fa-credit-card"></i></div>
+                <div>SadaPay</div>
+            </div>
+            <div class="card" onclick="openScreen('input-screen')">
+                <div class="icon-box np-bg"><i class="fas fa-coins"></i></div>
+                <div>NayaPay</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="input-screen" class="overlay">
+        <h2 style="color:#900000"><i class="fas fa-arrow-left" onclick="closeScreen('input-screen')"></i> Enter Details</h2>
+        <div class="input-group">
+            <label>Mobile Number</label>
+            <input type="number" id="phone" class="input-box" placeholder="03XXXXXXXXX">
+            <div id="phone-error" class="error-msg">Number must be exactly 11 digits.</div>
+        </div>
+        <div class="input-group">
+            <label>Amount (Rs.)</label>
+            <input type="number" id="amount" class="input-box" placeholder="Enter amount">
+            <div id="amount-error" class="error-msg">Please enter a valid amount.</div>
+        </div>
+        <button class="btn-red" onclick="validateInputs()">Next</button>
+    </div>
+
+    <div id="pin-screen" class="overlay">
+        <h2 style="color:#900000"><i class="fas fa-arrow-left" onclick="closeScreen('pin-screen')"></i> Secure PIN</h2>
+        <div class="input-group" style="text-align:center; margin-top:40px;">
+            <input type="password" id="pin" maxlength="4" class="input-box" style="text-align:center; letter-spacing:15px; font-size:24px;" placeholder="****">
+            <div id="pin-error" class="error-msg" style="text-align:center;">Incorrect PIN. Use 7788.</div>
+        </div>
+        <button class="btn-red" onclick="validatePin()">Confirm Transaction</button>
+    </div>
+
+    <div id="loader">
+        <div style="border:5px solid #f3f3f3; border-top:5px solid #900000; border-radius:50%; width:50px; height:50px; animation:spin 1s linear infinite"></div>
+        <p style="margin-top:15px; font-weight:bold; color:#900000;">Verifying Details...</p>
+    </div>
+
+    <    <div id="prank-screen">
+        <h1 style="font-size:80px">😂</h1>
+        <h2 style="color:#ffcc00;">PRANK HO GAYA!</h2>
+        <p>Apni shakal dekhi hai 5 Lakh wali? <br>Itne paise Ahsan ke account mein kahan!</p>
+        <button onclick="location.reload()" class="btn-red" style="width:250px; background:#ffcc00; color:#000; margin-top:20px;">Wapis dafa ho jao</button>
+    </div>
+
+
+    <div class="footer">
+        <div class="nav-item"><i class="fas fa-home" style="color:#900000;"></i><br>Home</div>
+        <div class="nav-item"><i class="fas fa-user-friends"></i><br>Agent</div>
+        <div class="qr-center"><i class="fas fa-qrcode"></i></div>
+        <div class="nav-item"><i class="fas fa-star"></i><br>Favorites</div>
+        <div class="nav-item"><i class="fas fa-percentage"></i><br>Promotions</div>
+    </div>
+
+    <script>
+        function openScreen(id) { document.getElementById(id).style.display = 'block'; }
+        function closeScreen(id) { document.getElementById(id).style.display = 'none'; }
+        function validateInputs() {
+            let phone = document.getElementById('phone').value;
+            let amount = document.getElementById('amount').value;
+            let isValid = true;
+            if (phone.length !== 11) { document.getElementById('phone-error').style.display = 'block'; isValid = false; } 
+            else { document.getElementById('phone-error').style.display = 'none'; }
+            if (amount === "" || amount <= 0) { document.getElementById('amount-error').style.display = 'block'; isValid = false; } 
+            else { document.getElementById('amount-error').style.display = 'none'; }
+            if (isValid) { openScreen('pin-screen'); }
+        }
+        function validatePin() {
+            if (document.getElementById('pin').value === "7788") {
+                document.getElementById('pin-error').style.display = 'none';
+                document.getElementById('loader').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('prank-screen').style.display = 'flex';
+                }, 3000);
+            } else {
+                document.getElementById('pin-error').style.display = 'block';
+                document.getElementById('pin').value = "";
+            }
+        }
+    </script>
+    <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+</body>
+              </html>
